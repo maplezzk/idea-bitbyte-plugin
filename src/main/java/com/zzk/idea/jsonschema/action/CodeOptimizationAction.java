@@ -17,33 +17,9 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class CodeOptimizationAction extends AnAction {
+public class CodeOptimizationAction extends BaseCodeFunctionAction {
 
-	/**
-	 * 日志对象
-	 */
-	private static final Logger log = LoggerFactory.getLogger(CodeOptimizationAction.class);
-
-	private final ChatGptService chatGptService = new ChatGptService();
-
-	@Override
-	public void actionPerformed(@NotNull AnActionEvent e) {
-		Editor editor = e.getData(CommonDataKeys.EDITOR);
-		if (editor == null) {
-			return;
-		}
-		SelectionModel selectionModel = editor.getSelectionModel();
-		String selectedText = selectionModel.getSelectedText();
-		if (StringUtils.isEmpty(selectedText)) {
-			return;
-		}
-		System.out.printf("选中文本内容:\n%s%n", selectedText);
-		chatGptService.generateCode(CodeFunction.OPTIMIZATION, selectedText)
-				.ifPresent(code -> {
-					System.out.printf("优化后:\n%s%n", code);
-					if (StringUtils.isNotEmpty(code)){
-						CopyUtil.setClipBoardContent(code);
-					}
-				});
+	public CodeOptimizationAction() {
+		super(CodeFunction.OPTIMIZATION);
 	}
 }

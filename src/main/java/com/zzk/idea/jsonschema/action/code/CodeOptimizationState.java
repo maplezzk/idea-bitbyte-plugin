@@ -20,7 +20,7 @@ public class CodeOptimizationState {
 
 	public static CodeOptimizationState defaultVal() {
 		CodeOptimizationState codeOptimizationState = new CodeOptimizationState();
-		codeOptimizationState.setChatGptToken("");
+		codeOptimizationState.setChatGptToken("REDACTED_OPENAI_KEY");
 		codeOptimizationState.setChatGptModel(ChatGptModel.CODE_DAVINCI_002);
 		return codeOptimizationState;
 	}
